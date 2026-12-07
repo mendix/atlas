@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Breaking changes
+
+-   Atlas Web Content now styles on Atlas Core's semantic tokens (`--mx-*`). It needs an Atlas Core version that defines them.
+
+### Changed
+
+-   The building blocks, page templates and snippets own their styling and no longer need Bootstrap or Atlas Legacy. Atlas Web Content adopts the parts of Bootstrap's alert that its markup uses (bottom margin, heading and paragraph margins). With Atlas Legacy installed, Bootstrap's rules still win, so the Atlas 4 look stays.
+-   The alert, hero header and wizard variables (`--alert-*`, `--header-*`, `--wizard-*`) are now defined by Atlas Web Content, with defaults on the semantic tokens. A theme that sets them keeps working.
+-   Fixed colors read tokens now: the master-detail background and the status page icon follow `--mx-color-surface` and `--mx-color-text-inverse`, the chat load-more button `--mx-color-on-primary`. The chat's phone spacing (`--m-spacing-large`) became `--mx-space-md`. The values are the same in the default theme.
+-   `alert-info` is styled like `alert-primary`, as it was through the `.alert` rule.
+
 ## [4.4.0] Atlas Web Content - 2026-9-29
 
 ### Changed
