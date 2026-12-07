@@ -3,11 +3,13 @@
 This is the package being used to automate the build of the Atlas Legacy module.
 
 Atlas Legacy keeps the Atlas 4 look for apps that upgrade to Atlas Core 5. It runs on top of Atlas Core and holds the
-styling that only exists to keep that look: Bootstrap 3 and the look part of the old client stylesheet (mxui). It owns
+styling that only exists to keep that look: Bootstrap 3, the look part of the old client stylesheet (mxui) and the
+Atlas 4 look of the layouts. It maps Atlas Core's semantic tokens (`--mx-*`) onto the Atlas 4 variables. It owns
 all the Sass it needs and does not read Atlas Core's Sass variables, mixins or `$exclude-*` switches.
 
-Atlas Legacy is not released before Atlas Core 5.0.0. Until then, Atlas Core 4.x still emits the same rules unless
-`$exclude-bootstrap` and `$exclude-mxui` are set to `true`.
+Atlas Legacy is not released before Atlas Core 5.0.0. Until then, Atlas Core still emits the Bootstrap and mxui rules
+unless `$exclude-bootstrap` and `$exclude-mxui` are set to `true`. The Atlas 4 look of the layouts is only in Atlas
+Legacy: Atlas Core draws neutral layouts.
 
 ## Building
 

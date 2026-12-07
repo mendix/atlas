@@ -9,3 +9,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Added
 
 -   We added the Atlas Legacy module. It restores the Atlas 4 look (Bootstrap 3 and the old client styling) on top of Atlas Core.
+-   We added the Atlas 4 look of the layouts (`Atlas_Default`, `Atlas_TopBar`, `Atlas_SideBar`, phone and tablet) and map Atlas Core's semantic tokens onto the Atlas 4 variables.
