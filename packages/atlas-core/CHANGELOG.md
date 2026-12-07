@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 -   The layouts (`Atlas_Default`, `Atlas_TopBar`, `Atlas_SideBar`, phone and tablet) keep their structure but draw a neutral look on the new semantic tokens: both bars are light with a hairline, the navigation follows the bar it sits in. The Atlas 4 look of the layouts, including the dark primary bar and the per-region variables (`--sidebar-bg`, `--topbar-bg`, `--topbar-color`, `--navsidebar-*` and `--navtopbar-*` colors, `--navbar-brand-name`, `--m-header-bg`), moved to Atlas Legacy. Install Atlas Legacy to keep that look.
 -   We added the first semantic tokens (`--mx-shell-*`, `--mx-color-*`, `--mx-space-*`, `--mx-border-width-default`). Their names are not final yet. Their defaults read the 4.x variables, and any `:root` rule overrides them.
+-   We added the semantic tokens Atlas Web Content styles on: color roles (`--mx-color-{primary,success,warning,danger}`, their `-subtle` and `on-…-subtle` variants, `--mx-color-on-primary`, `--mx-color-primary-100`), `--mx-color-background`, `--mx-color-text-inverse`, `--mx-color-link`, `--mx-color-neutral-300`, `--mx-radius-default`, `--mx-space-lg`, `--mx-font-size-md`, `--mx-font-size-h1` and `--mx-font-size-h3`. Names not final, defaults on the 4.x variables.
 
 ### Fixed
 
