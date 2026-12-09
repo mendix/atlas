@@ -56,6 +56,15 @@
                 padding: 20px;
                 border-style: none;
                 background-color: var(--modal-footer-bg, $modal-footer-bg);
+
+                // Secondary text, such as an error ID, at the start of the footer
+                .mx-dialog-footer-note {
+                    margin-inline-end: auto;
+                    align-self: center;
+                    font-size: var(--font-size-small, $font-size-small);
+                    color: var(--modal-footer-note-color, $modal-footer-note-color);
+                    user-select: text;
+                }
             }
         }
     }
