@@ -13,8 +13,7 @@
     ========================================================================== */
     .modal-dialog {
         .modal-content {
-            border: var(--border-width-default, $border-width-default) solid
-                var(--modal-header-border-color, $modal-header-border-color);
+            border: var(--border-width-default, $border-width-default) solid var(--modal-header-border-color, $modal-header-border-color);
             border-radius: 4px;
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
             background-color: var(--bg-color-secondary, $bg-color-secondary);
@@ -25,8 +24,7 @@
                 border-radius: 0; // Because of the class .mx-window-active in mxui.css
                 background-color: var(--modal-header-bg, $modal-header-bg);
 
-                h2,
-                h4 {
+                h2, h4 {
                     margin: 0;
                     color: var(--modal-header-color, $modal-header-color);
                     font-size: 16px;
@@ -138,8 +136,7 @@
             font-size: 16px;
         }
 
-        h2,
-        h4 {
+        h2, h4 {
             color: #aaaaaa;
             font-size: 20px;
             font-weight: var(--font-weight-bold);
