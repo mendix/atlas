@@ -259,6 +259,12 @@
                             transition: flex-basis var(--navsidebar-animation-duration)
                                 var(--navsidebar-animation-function);
                         }
+                        // Icon collection icons: same size and gap as Atlas icons (which get them from the navigation
+                        // tree and Atlas layout), so the icon box and the label line up with the other items
+                        > :where(span:not(.caret, .glyphicon, .mx-icon-lined, .mx-icon-filled)) {
+                            margin-right: var(--spacing-small);
+                            font-size: var(--navigation-glyph-size);
+                        }
                         img {
                             width: var(--navsidebar-icon-width);
                             padding: var(--spacing-small) var(--spacing-medium);
