@@ -4,6 +4,11 @@
    Extra styling for responsive layouts
 ========================================================================== */
 @mixin layout-atlas-responsive() {
+    // Nav item icon: any icon span (Atlas icons, glyphicons, imported icon collections, which use their own class) or
+    // image. The caret is the only other element in a nav link. :where() adds no specificity, so theme overrides
+    // written against the Atlas icon classes still win.
+    $nav-icon: ":where(span:not(.caret))";
+
     :root {
         --closed-sidebar-width: 0px;
     }
@@ -86,9 +91,7 @@
                 // Top-level icons fill the collapsed rail. Only top-level items: a broader `ul li > a` also matched
                 // the fly-out's sub items and beat their own flex-basis (wide icon gap, label overflow in Firefox).
                 .mx-scrollcontainer-wrapper .mx-navigationtree .navbar-inner > ul > li > a {
-                    .glyphicon,
-                    .mx-icon-lined,
-                    .mx-icon-filled {
+                    > #{$nav-icon} {
                         flex-basis: var(--closed-sidebar-width);
                     }
                 }
@@ -128,7 +131,7 @@
             .mx-scrollcontainer:not(.mx-scrollcontainer-open) > .region-sidebar {
                 .mx-navigationtree li.mx-navigationtree-has-items > ul li > a {
                     &,
-                    &:has(.glyphicon, .mx-icon-lined, .mx-icon-filled, img) {
+                    &:has(> #{$nav-icon}, > img) {
                         flex-direction: column;
                         justify-content: center;
                         padding-left: var(--spacing-smaller);
@@ -137,9 +140,7 @@
                         white-space: normal;
                         overflow-wrap: anywhere;
                     }
-                    .glyphicon,
-                    .mx-icon-lined,
-                    .mx-icon-filled {
+                    > #{$nav-icon} {
                         flex: 0 0 auto;
                         margin: 0 0 var(--spacing-smallest);
                     }
@@ -229,19 +230,13 @@
                         // labels fade out when the sidebar collapses (transition lives in the collapsed state, so
                         // hover stays instant here); icons carry their own state colours and never fade
                         transition: none;
-                        .glyphicon,
-                        .mx-icon-lined,
-                        .mx-icon-filled {
+                        > #{$nav-icon} {
                             color: var(--navsidebar-color, var(--navigation-color, var(--bar-color)));
                         }
-                        &:hover .glyphicon,
-                        &:hover .mx-icon-lined,
-                        &:hover .mx-icon-filled {
+                        &:hover > #{$nav-icon} {
                             color: var(--navsidebar-color-hover, var(--navigation-color-hover, var(--bar-color-hover)));
                         }
-                        &.active .glyphicon,
-                        &.active .mx-icon-lined,
-                        &.active .mx-icon-filled {
+                        &.active > #{$nav-icon} {
                             color: var(
                                 --navsidebar-color-active,
                                 var(--navigation-color-active, var(--bar-color-active))
@@ -251,10 +246,8 @@
                         white-space: nowrap;
                         overflow: hidden;
                         border-radius: var(--navsidebar-border-radius);
-                        // Glyph icon
-                        .glyphicon,
-                        .mx-icon-lined,
-                        .mx-icon-filled {
+                        // Icon
+                        > #{$nav-icon} {
                             display: flex;
                             align-items: center;
                             flex-shrink: 0;
@@ -266,12 +259,18 @@
                             transition: flex-basis var(--navsidebar-animation-duration)
                                 var(--navsidebar-animation-function);
                         }
+                        // Icon collection icons: same size and gap as Atlas icons (which get them from the navigation
+                        // tree and Atlas layout), so the icon box and the label line up with the other items
+                        > :where(span:not(.caret, .glyphicon, .mx-icon-lined, .mx-icon-filled)) {
+                            margin-right: var(--spacing-small);
+                            font-size: var(--navigation-glyph-size);
+                        }
                         img {
                             width: var(--navsidebar-icon-width);
                             padding: var(--spacing-small) var(--spacing-medium);
                         }
                         // No icon: keep the label in the same column as the other items
-                        &:not(:has(.glyphicon, .mx-icon-lined, .mx-icon-filled, img)) {
+                        &:not(:has(> #{$nav-icon}, > img)) {
                             padding-left: var(--navsidebar-label-indent);
                         }
                     }

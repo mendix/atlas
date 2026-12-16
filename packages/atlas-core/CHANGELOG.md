@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+-   Navigation menu icons from an imported icon collection show again in the collapsed sidebar, with the same colors as Atlas icons. With the sidebar open they line up with the other icons instead of being indented.
+-   Icon collection icons in the sidebar menu now have the same size as Atlas icons (`--navigation-glyph-size`), so their labels line up with the other menu items.
+
 ## [4.8.0] Atlas Core - 2026-12-9
 
 ### Added
